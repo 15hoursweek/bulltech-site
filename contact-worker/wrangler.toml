@@ -1,0 +1,14 @@
+name = "bulltech-contact"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# 宛先（TO_ADDRESS）はリポジトリに書かず、secret で登録する:
+#   printf '%s' "<宛先>" | npx wrangler secret put TO_ADDRESS
+
+[vars]
+FROM_ADDRESS = "noreply@bulltech.work"
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["noreply@bulltech.work"]

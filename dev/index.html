@@ -2,118 +2,200 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>受託開発 | ブルテック</title>
-<meta name="description" content="ブルテックは、AIを使った業務の効率化と、アプリやWebシステムの受託開発を行う個人事業です。相談から公開まで受け持ちます。">
+<title>福岡のシステム開発・AI活用の相談 | ブルテック</title>
+<meta name="description" content="Excelの管理表や手入力の手間、頼み先のなくなったシステムの相談を、実務経験5年目のWebエンジニアが受けます。福岡市内は訪問無料です。">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px; line-height: 1.8; }
-  h1 { color: #19477D; border-bottom: 2px solid #19477D; padding-bottom: 8px; }
-  h2 { margin-top: 2em; }
-  a { color: #19477D; }
-  h3 { margin: 1.5em 0 0; font-size: 1.05em; }
-  h3 + ul { margin-top: 0.4em; }
-  .lead { font-size: 1.1em; }
-  .price { border: 2px solid #19477D; border-radius: 8px; padding: 16px; margin-top: 1em; }
-  .price .amount { font-size: 1.6em; font-weight: bold; color: #19477D; }
-  .works { list-style: none; padding: 0; }
-  .works li { margin-bottom: 2.5em; }
-  .works figure { margin: 12px 0 0; }
-  .works img { display: block; width: 100%; max-width: 240px; height: auto; border: 1px solid #8886; border-radius: 12px; }
-  .works img.wide { max-width: 100%; }
-  .works figcaption { font-size: 0.8em; opacity: 0.8; }
-  .note { font-size: 0.9em; opacity: 0.8; }
-  @media (prefers-color-scheme: dark) {
-    h1, a, .price .amount { color: #8AB4E8; }
-    h1 { border-bottom-color: #8AB4E8; }
-    .price { border-color: #8AB4E8; }
-  }
+:root{color-scheme:light;--navy:#19477d;--deep:#12355f;--ink:#1d2530;--sub:#56616f;--line:#d5dce5;--pale:#eef3f9}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;-webkit-text-size-adjust:100%}
+.in{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,b,dt,strong,.worry span,.fact dd,.step span{word-break:auto-phrase;text-wrap:pretty}
+ul,ol{list-style:none}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid #f2b632;outline-offset:3px}
+.top{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.logo svg{width:36px;height:36px}
+.bar .mail{color:#fff;font-size:14px;padding:8px 0}
+.hero{padding-top:36px;padding-bottom:44px}
+h1{font-size:clamp(27px,7.4vw,46px);line-height:1.35;font-weight:800}
+.who{margin-top:14px;font-size:16px;max-width:36em}
+.worry{margin-top:30px;background:#fff;color:var(--ink);border-radius:6px}
+.worry li{padding:18px 18px 18px 52px;position:relative}
+.worry li+li{border-top:1px solid var(--line)}
+.worry li::before{content:"";position:absolute;left:18px;top:23px;width:20px;height:20px;border-radius:3px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.7 3.8L15.5 6' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E")}
+.worry b{display:block;font-size:17px;line-height:1.55}
+.worry span{display:block;color:var(--sub);font-size:15px;line-height:1.7;margin-top:4px}
+.visit{background:var(--deep);color:#fff}
+.visit .in{padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.visit strong{font-size:22px;line-height:1.4}
+.visit small{display:block;font-size:14px;font-weight:400;opacity:.9}
+.btn{display:inline-block;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:13px 24px;border-radius:6px}
+.btn.n{background:var(--navy);color:#fff}
+section{padding:56px 0}
+section.p{background:var(--pale)}
+h2{font-size:26px;line-height:1.4;font-weight:800;color:var(--navy)}
+h2+p{margin-top:10px;max-width:40em}
+.fact{margin-top:26px;border-top:2px solid var(--navy)}
+.fact div{padding:18px 0;border-bottom:1px solid var(--line)}
+.fact dt{font-size:22px;font-weight:800;line-height:1.4}
+.fact dd{color:var(--sub);margin-top:2px}
+.jobs{margin-top:26px;display:grid;gap:26px}
+.jobs h3,.made h3{font-size:18px;line-height:1.5}
+.jobs li{padding-left:1em;text-indent:-1em}
+.jobs li::before{content:"・"}
+.made{margin-top:26px;display:grid;gap:34px}
+.made img{display:block;width:100%;height:auto;max-width:300px;aspect-ratio:640/610;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:#fff}
+.made h3{margin-top:12px}
+.made p{font-size:15px;line-height:1.7}
+.made .cap{font-size:13px;color:var(--sub)}
+.after{margin-top:26px}
+.step{margin-top:26px;display:grid;gap:20px;counter-reset:s}
+.step li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:0 12px}
+.step li::before{content:counter(s);grid-row:span 2;font-size:30px;font-weight:800;line-height:1.1;color:var(--navy)}
+.step b{font-size:17px;line-height:1.5}
+.step span{font-size:15px;color:var(--sub);line-height:1.7}
+.price{margin-top:22px}
+.price .y{font-size:44px;font-weight:800;line-height:1.2;color:var(--navy)}
+.price .y small{font-size:20px}
+.price p+p{margin-top:12px;max-width:40em}
+.ask{background:var(--navy);color:#fff}
+.ask h2{color:#fff}
+.more{margin-top:20px}.more a{color:#fff}
+form{margin-top:24px;max-width:560px;background:#fff;color:var(--ink);border-radius:6px;padding:22px 20px 20px}
+label{display:block;font-weight:700;margin-bottom:6px}label small{font-weight:400;color:var(--sub);margin-left:.8em;font-size:14px}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8793a3;border-radius:4px;padding:11px 12px;margin-bottom:18px}
+form .btn{border:0;font:inherit;font-weight:700;font-size:17px;background:var(--navy);color:#fff;width:100%;margin-top:4px;cursor:pointer}
+.fine{font-size:14px;color:var(--sub);margin-top:12px}#done:not(:empty){margin-top:10px;font-weight:700}
+.alt{margin-top:20px}.ask .alt a{color:#fff}
+footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
+@media(min-width:760px){
+ .hero{padding-top:56px;padding-bottom:60px}
+ .worry{display:grid;grid-template-columns:1fr 1fr}
+ .worry li{padding:24px 24px 24px 60px}.worry li::before{left:24px;top:29px}
+ .worry li:nth-child(2){border-top:0}.worry li:nth-child(even){border-left:1px solid var(--line)}
+ section{padding:76px 0}h2{font-size:32px}
+ .fact div{display:grid;grid-template-columns:370px 1fr;align-items:baseline}
+ .jobs{grid-template-columns:repeat(3,1fr)}
+ .made{grid-template-columns:repeat(3,1fr);gap:28px}
+ .step{grid-template-columns:1fr 1fr;gap:28px 40px}
+}
 </style>
 </head>
 <body>
-<p><a href="/">ブルテック</a> ／ 受託開発</p>
-<h1>受託開発</h1>
-<p class="lead">AIを使った仕事の手間減らしから、アプリやWebシステムの開発まで、相談から公開まで一人で受けます。「こんなことはできる？」の段階からご相談ください。対応できるかどうかも含めてお返事します。</p>
+<header class="top">
+ <div class="in bar">
+  <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M5 11C5 25 12 31 21 31L20 38L27 55H37L44 38L43 31C52 31 59 25 59 11C55 18 50 21 43 21H21C14 21 9 18 5 11Z"/><circle cx="26.5" cy="34" r="2.6" fill="#19477D"/><circle cx="37.5" cy="34" r="2.6" fill="#19477D"/></svg>ブルテック</a>
+  <a class="mail" href="#ask">相談する</a>
+ </div>
+ <div class="in hero">
+  <h1>こんなことで<br>困っていませんか</h1>
+  <p class="who">実務経験5年目のWebエンジニアが、相談から開発、公開まで一人で受けます。</p>
+  <ul class="worry">
+   <li><b>請求書や申込書を、手で打ち直している</b><span>打ち込みはAIに任せて、人は判断と最終チェックだけにします。</span></li>
+   <li><b>Excelの管理表が、作った人にしか分からない</b><span>中身を読み解いて、誰でも使えるシステムに作り直します。</span></li>
+   <li><b>作ってもらったシステムの、頼み先がなくなった</b><span>今の状態を調べて、直せるかどうかからお答えします。</span></li>
+   <li><b>AIを使いたいが、何から始めればいいか分からない</b><span>普段の仕事を聞いて、任せられるところを一緒に探します。</span></li>
+  </ul>
+ <p class="more">ほかにも、パソコンやITのことなら、まず聞いてください。<a href="#jobs">頼めることの一覧</a></p>
+ </div>
+</header>
+<div class="visit"><div class="in">
+ <strong>福岡市内は、訪問無料です<small>市外の福岡県内は交通費の実費で、県外はオンラインで対応します。</small></strong>
+ <a class="btn" href="#ask">相談する</a>
+</div></div>
 
-<h2>頼めること</h2>
-<h3>AIに仕事を手伝わせる</h3>
-<ul>
-  <li>請求書や申込書など、紙やPDFの内容を読み取って表にまとめたい</li>
-  <li>議事録・報告書・メールの下書きをAIに任せたい</li>
-  <li>社内の資料やマニュアルをもとに、質問に答えるAIがほしい</li>
-  <li>AIを使ってみたいが、何から始めればいいか分からない</li>
-</ul>
-<h3>くり返しの手作業を減らす</h3>
-<ul>
-  <li>Excelで管理している情報を、使いやすいシステムにしたい</li>
-  <li>毎月の集計や、別の表への転記を自動にしたい</li>
-  <li>予約や問い合わせの手間を減らしたい</li>
-</ul>
-<h3>新しく作る・今あるものを直す</h3>
-<ul>
-  <li>会社やお店のWebサイトを作りたい</li>
-  <li>アプリを作って、App Storeに公開するところまで進めたい</li>
-  <li>今あるシステムの不具合や使いにくさを直したい</li>
-</ul>
-<p>ここにないことも、まずは聞いてください。AIは間違えることもあるので、任せるところと人が確認するところを分けて提案します。</p>
+<main>
+<section><div class="in">
+ <h2>これまでの開発実績</h2>
+ <p>不動産・金融系のWebサービスで、開発チームのリーダーとして、新規機能の開発や保守運用に携わっています。</p>
+ <dl class="fact">
+  <div><dt>年間約400万円のコスト削減</dt><dd>外部ツールで行っていた業務を、専用に作った仕組みに置き換えました。</dd></div>
+  <div><dt>1年半規模の作り直し</dt><dd>既存のシステムを新しい仕組みで作り直すプロジェクトを、開発リーダーとして主導しました。</dd></div>
+  <div><dt>会員約10万人規模のデータ移行</dt><dd>古いシステムから新しいシステムへ、データを移しました。</dd></div>
+  <div><dt>予約の待ち時間を大幅に短縮</dt><dd>面談予約システムを、設計から一人で作り直しました。</dd></div>
+ </dl>
+</div></section>
 
-<h2>勤務先での実績</h2>
-<ul>
-  <li>Web系企業のバックエンドエンジニアとして実務経験5年目。現在はチームリーダー</li>
-  <li>不動産業界のWebサービスで、既存システムを新しい仕組みで作り直す1年半規模のプロジェクトを、開発リーダーとして主導</li>
-  <li>会員約10万人規模のデータ移行</li>
-  <li>外部ツールを自社開発に置き換え、年間約400万円のコストを削減</li>
-  <li>面談予約システムを設計から一人で作り直し、待ち時間を大幅に短縮</li>
-  <li>社内向けの管理画面の開発</li>
-</ul>
+<section class="p"><div class="in">
+ <h2 id="jobs">ほかにも、こんなことを頼めます</h2>
+ <div class="jobs">
+  <div><h3>AIに手伝わせる</h3><ul><li>議事録、報告書、メールの下書き</li><li>社内の資料をもとに質問に答えるAI</li></ul></div>
+  <div><h3>手作業を減らす</h3><ul><li>毎月の集計や、別の表への転記</li><li>予約や問い合わせの受付</li></ul></div>
+  <div><h3>新しく作る、直す</h3><ul><li>会社やお店のWebサイト</li><li>アプリの開発とApp Storeでの公開</li><li>今あるシステムの不具合の修正</li></ul></div>
+ </div>
+ <p class="after">AIは間違えることもあるので、任せるところと人が確認するところを分けて提案します。</p>
+</div></section>
 
-<h2>個人で作ったもの</h2>
-<ul class="works">
-  <li><a href="https://markis-momochi-crowd.bulltech.work">ももちの今日</a>：福岡・ももちの駐車場の特別料金と周辺イベントを、1ページで確認できるWebサイト
-    <figure>
-      <img src="images/momochi.webp" width="640" height="800" loading="lazy" alt="ももちの今日の画面。駐車場が特別料金の日であることと、解除できる時間を表示している">
-      <figcaption>2026年12月27日の表示例</figcaption>
-    </figure>
-  </li>
-  <li><a href="https://apps.apple.com/jp/app/id6799800285">シークレット台帳</a>：Face IDやパスコードで台帳ごとに鍵をかけられる、項目を自由に設計できる記録アプリ（個人開発・App Store公開中）
-    <figure>
-      <img src="images/secret-ledger.webp" width="640" height="800" loading="lazy" alt="シークレット台帳の画面。持ち物リストの台帳に、品名・日付・金額・分類が並んでいる">
-      <figcaption>持ち物リストの例（内容はサンプル）</figcaption>
-    </figure>
-  </li>
-  <li><a href="https://apps.apple.com/jp/app/id6796736903">オフライン食材辞典</a>：220品目の選び方・保存方法・旬を、オフラインで引ける辞典アプリ（個人開発・App Store公開中）
-    <figure>
-      <img class="wide" src="images/food-dictionary.webp" width="640" height="800" loading="lazy" alt="オフライン食材辞典の画面。トマトの写真と選び方を表示している">
-    </figure>
-  </li>
-</ul>
-<ul>
-  <li>AIに開発や事務作業を任せる仕組みを自作し、自分の事業で使用</li>
-</ul>
+<section><div class="in">
+ <h2>個人で作ったもの</h2>
+ <div class="made">
+  <div><img src="images/momochi.webp" width="640" height="800" alt="ももちの今日の画面。駐車場が特別料金の日かどうかを表示している"><h3><a href="https://markis-momochi-crowd.bulltech.work">ももちの今日</a></h3><p>福岡・ももちの駐車場の特別料金と、周辺のイベントが分かるサイト</p><p class="cap">2026年12月27日の表示例</p></div>
+  <div><img src="images/secret-ledger.webp" width="640" height="800" alt="シークレット台帳の画面。持ち物リストに品名、日付、金額が並んでいる"><h3><a href="https://apps.apple.com/jp/app/id6799800285">シークレット台帳</a></h3><p>台帳ごとに鍵をかけられる記録アプリ。App Storeで公開中</p><p class="cap">内容はサンプル</p></div>
+  <div><img src="images/food-dictionary-crop.webp" width="430" height="410" alt="オフライン食材辞典の画面。トマトの写真と選び方を表示している"><h3><a href="https://apps.apple.com/jp/app/id6796736903">オフライン食材辞典</a></h3><p>220品目の選び方や保存方法を、電波がなくても引ける辞典アプリ。App Storeで公開中</p></div>
+ </div>
+ <p class="after">自分の事業でも、開発や事務作業をAIに任せる仕組みを作って使っています。</p>
+</div></section>
 
-<h2>進め方</h2>
-<ol>
-  <li><strong>相談</strong>：困っていることを聞かせてください。技術の名前は分からなくて大丈夫です</li>
-  <li><strong>範囲と見積もり</strong>：何を作るか、いつまでに、いくらくらいかを一緒に決めます</li>
-  <li><strong>開発</strong>：途中の画面を見ながら進めます</li>
-  <li><strong>納品・公開</strong>：公開まで受け持ちます。アプリはApp Storeへの申請までを含みます</li>
-</ol>
-<p>受けるのは、1件ごとの請負（成果物単位）が基本です。加えて、週2日程度までの範囲で継続してのご依頼も承ります。</p>
+<section class="p"><div class="in">
+ <h2>進め方</h2>
+ <ol class="step">
+  <li><b>相談</b><span>困っていることを聞かせてください。技術の名前は分からなくて大丈夫です。</span></li>
+  <li><b>範囲と見積もり</b><span>何を作るか、いつまでに、いくらくらいかを一緒に決めます。</span></li>
+  <li><b>開発</b><span>途中の画面を見てもらいながら進めます。</span></li>
+  <li><b>納品、公開</b><span>使い始められるところまで受け持ちます。</span></li>
+ </ol>
+ <p class="after">1件ごとの請負が基本です。週2日程度までなら、継続のご依頼も受けます。</p>
+</div></section>
 
-<h2>料金</h2>
-<div class="price" id="price">
-  <p>先着数社限定の<strong>モニター価格</strong></p>
-  <p class="amount">5万円から</p>
-  <p>モニター価格は、実績として紹介させてもらうことを条件に、通常より安く受ける価格です。通常の料金より特別に安くしています。</p>
-  <p class="note">5万円の範囲の例：Excelの管理表を1つ、簡単なシステムにする。今あるシステムに機能を1つ追加する。内容によって金額は変わります。</p>
-</div>
+<section><div class="in">
+ <h2>料金</h2>
+ <div class="price">
+  <p>先着数社のモニター価格</p>
+  <p class="y" style="margin-top:0">5万円<small>から</small></p>
+  <p>実績として紹介させてもらうことを条件に、通常より安く受けます。</p>
+  <p>5万円の例は、Excelの管理表を1つ簡単なシステムにする、今あるシステムに機能を1つ追加する、などです。内容によって金額は変わります。</p>
+ </div>
+</div></section>
 
-<h2>お問い合わせ</h2>
-<p>まずは内容をお聞かせください。<a href="mailto:info@bulltech.work">info@bulltech.work</a> まで。</p>
+<section class="ask" id="ask"><div class="in">
+ <h2>できるか分からないことも、聞いてください</h2>
+ <p>対応できるかどうかも含めて、お返事します。</p>
+ <form id="f">
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+  <label for="n">お名前</label><input id="n" name="name" autocomplete="name" required>
+  <label for="c">連絡先<small>メールアドレスか電話番号</small></label><input id="c" name="contact" required>
+  <label for="t">困っていること<small>ひとことで大丈夫です</small></label><textarea id="t" name="message" rows="4" required></textarea>
+  <button class="btn" type="submit">送信する</button>
+  <p class="fine">いただいた連絡先は、返信のためだけに使います。</p>
+  <p id="done" role="status"></p>
+ </form>
+ <p class="alt">メールで送る場合は <a href="mailto:info@bulltech.work">info@bulltech.work</a> へどうぞ。</p>
+</div></section>
+</main>
+<footer><div class="in"><a href="/">ブルテックについて</a><br>&copy; 2026 ブルテック</div></footer>
+<script>
+(function(){
+ var f=document.getElementById('f'),done=document.getElementById('done'),btn=f.querySelector('button[type=submit]');
+ var NG='送信できませんでした。お手数ですが、info@bulltech.work へメールでお送りください。';
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  btn.disabled=true;done.textContent='';
+  fetch('https://bulltech-contact.15hoursweek.workers.dev/',{method:'POST',body:new FormData(f)})
+   .then(function(r){return r.json().then(function(j){return r.ok&&j.ok===true;},function(){return false;});})
+   .then(function(ok){
+     if(ok){done.textContent='送信しました。内容を確認して、お返事します。';f.reset();}
+     else{done.textContent=NG;}
+   },function(){done.textContent=NG;})
+   .then(function(){btn.disabled=false;});
+ });
+})();
+</script>
 
-<p class="note">&copy; 2026 ブルテック</p>
-</body>
-</html>
+</body></html>
