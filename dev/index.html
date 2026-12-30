@@ -71,7 +71,8 @@ h2+p{margin-top:10px;max-width:40em}
 form{margin-top:24px;max-width:560px;background:#fff;color:var(--ink);border-radius:6px;padding:22px 20px 20px}
 label{display:block;font-weight:700;margin-bottom:6px}label small{font-weight:400;color:var(--sub);margin-left:.8em;font-size:14px}
 input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8793a3;border-radius:4px;padding:11px 12px;margin-bottom:18px}
-form .btn{border:0;font:inherit;font-weight:700;font-size:17px;background:var(--navy);color:#fff;width:100%;margin-top:4px;cursor:pointer}
+form .btn{border:0;font:inherit;font-weight:700;font-size:17px;background:var(--navy);color:#fff;width:100%;margin-top:4px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+form .btn:active{background:var(--deep)}form .btn:disabled{background:#6b7f99;cursor:default}
 .fine{font-size:14px;color:var(--sub);margin-top:12px}#done:not(:empty){margin-top:10px;font-weight:700}
 .alt{margin-top:20px}.ask .alt a{color:#fff}
 footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
@@ -168,9 +169,9 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
  <h2>できるか分からないことも、聞いてください</h2>
  <p>対応できるかどうかも含めて、お返事します。</p>
  <form id="f">
-  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-  <label for="n">お名前</label><input id="n" name="name" autocomplete="name" required>
-  <label for="c">連絡先<small>メールアドレスか電話番号</small></label><input id="c" name="contact" required>
+  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>
+  <label for="n">お名前</label><input id="n" name="name" autocomplete="name" enterkeyhint="next" required>
+  <label for="c">連絡先<small>メールアドレスか電話番号</small></label><input id="c" name="contact" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
   <label for="t">困っていること<small>ひとことで大丈夫です</small></label><textarea id="t" name="message" rows="4" required></textarea>
   <button class="btn" type="submit">送信する</button>
   <p class="fine">いただいた連絡先は、返信のためだけに使います。</p>
@@ -184,16 +185,41 @@ footer{padding:24px 0 40px;font-size:14px;color:var(--sub)}
 (function(){
  var f=document.getElementById('f'),done=document.getElementById('done'),btn=f.querySelector('button[type=submit]');
  var NG='送信できませんでした。お手数ですが、info@bulltech.work へメールでお送りください。';
+ var sending=false;
+ function submit(){if(sending)return;if(f.requestSubmit)f.requestSubmit(btn);else btn.click();}
+
+ // キーボードの「次へ」で次の欄へ移る（変換を確定するEnterでは移らない）
+ [['n','c'],['c','t']].forEach(function(p){
+  document.getElementById(p[0]).addEventListener('keydown',function(e){
+   if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
+   e.preventDefault();document.getElementById(p[1]).focus();
+  });
+ });
+
+ // 入力中に送信ボタンを押すと、キーボードが閉じて画面がずれ、タップが無効になることがある。
+ // 指を離した時点で送信し、続けて起きるclickは止める
+ var start=null;
+ btn.addEventListener('touchstart',function(e){var t=e.changedTouches[0];start={x:t.clientX,y:t.clientY};},{passive:true});
+ btn.addEventListener('touchcancel',function(){start=null;});
+ btn.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0],s=start;start=null;
+  if(!s||Math.abs(t.clientX-s.x)>12||Math.abs(t.clientY-s.y)>12)return;
+  e.preventDefault();
+  if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur(); // 変換中の文字を確定させる
+  setTimeout(submit,60);
+ });
+
  f.addEventListener('submit',function(e){
   e.preventDefault();
-  btn.disabled=true;done.textContent='';
+  if(sending)return;
+  sending=true;btn.disabled=true;btn.textContent='送信中です…';done.textContent='';
   fetch('https://bulltech-contact.15hoursweek.workers.dev/',{method:'POST',body:new FormData(f)})
    .then(function(r){return r.json().then(function(j){return r.ok&&j.ok===true;},function(){return false;});})
    .then(function(ok){
      if(ok){done.textContent='送信しました。内容を確認して、お返事します。';f.reset();}
      else{done.textContent=NG;}
    },function(){done.textContent=NG;})
-   .then(function(){btn.disabled=false;});
+   .then(function(){sending=false;btn.disabled=false;btn.textContent='送信する';done.scrollIntoView({block:'nearest'});});
  });
 })();
 </script>
