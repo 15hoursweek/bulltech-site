@@ -8,6 +8,8 @@ workers_dev = true
 
 [vars]
 FROM_ADDRESS = "noreply@bulltech.work"
+# メールのToヘッダーに出す宛先（返信時の差出人になる）。配送先は TO_ADDRESS
+DISPLAY_TO = "info@bulltech.work"
 
 [[send_email]]
 name = "EMAIL"

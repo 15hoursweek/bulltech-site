@@ -1,6 +1,8 @@
 // 受託ページ（https://bulltech.work/dev/）の問い合わせフォームの受け口。
 // 受け取った内容を、登録済みの宛先（TO_ADDRESS・secret）へメールで送るだけ。保存はしない。
 
+import { EmailMessage } from 'cloudflare:email';
+
 const ORIGIN = 'https://bulltech.work';
 const MAX_BODY_BYTES = 10_000;
 const LIMITS = { name: 40, contact: 120, message: 2000 };
@@ -37,6 +39,51 @@ function cleanBody(value, max) {
 }
 
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+// 件名のRFC 2047エンコード（UTF-8・Base64）。1語が長くなりすぎないよう文字単位で区切る
+function encodeHeaderWord(value) {
+  const words = [];
+  let chunk = '';
+  let bytes = 0;
+  for (const ch of value) {
+    const n = new TextEncoder().encode(ch).length;
+    if (bytes + n > 45) {
+      words.push(chunk);
+      chunk = '';
+      bytes = 0;
+    }
+    chunk += ch;
+    bytes += n;
+  }
+  if (chunk) words.push(chunk);
+  return words.map((w) => `=?UTF-8?B?${base64(w)}?=`).join(' ');
+}
+
+// 本文のBase64（76文字ごとに改行）
+function base64(value) {
+  const bin = String.fromCharCode(...new TextEncoder().encode(value));
+  return btoa(bin);
+}
+
+function wrapBase64(value) {
+  return base64(value).replace(/.{1,76}/g, '$&\r\n').trimEnd();
+}
+
+// メールヘッダーのToだけを表示用の宛先にし、実際の配送先（TO_ADDRESS）は封筒の宛先として別に渡す
+function buildMime({ from, displayTo, replyTo, subject, text }) {
+  const headers = [
+    `From: ${from}`,
+    `To: ${displayTo}`,
+  ];
+  if (replyTo) headers.push(`Reply-To: ${replyTo}`);
+  headers.push(
+    `Subject: ${encodeHeaderWord(subject)}`,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+  );
+  return `${headers.join('\r\n')}\r\n\r\n${wrapBase64(text)}\r\n`;
+}
 
 export default {
   async fetch(request, env) {
@@ -90,18 +137,16 @@ export default {
       '',
     ].join('\n');
 
-    const mail = {
-      to: env.TO_ADDRESS,
+    const raw = buildMime({
       from: env.FROM_ADDRESS,
+      displayTo: env.DISPLAY_TO,
+      replyTo: isEmail(contact) ? contact : '',
       subject: `【受託ページ】${name}`,
       text,
-    };
-    if (isEmail(contact)) {
-      mail.replyTo = contact;
-    }
+    });
 
     try {
-      await env.EMAIL.send(mail);
+      await env.EMAIL.send(new EmailMessage(env.FROM_ADDRESS, env.TO_ADDRESS, raw));
       return json({ ok: true }, 200);
     } catch (err) {
       console.error('send failed', err && err.code, err && err.message);
